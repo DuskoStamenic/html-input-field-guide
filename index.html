@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML input field guide</title>
+<meta name="claude:search" content="A wiki-style reference to every HTML input type, from text and email to date, range and file. Pick a type in the sidebar to read best practices, accessibility guidance, keyboard behaviour and screen reader notes, with a live demo and copyable markup. Bold deep green and marigold design with an introduction to accessible forms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--g:#0e3b1f;--g2:#174f2b;--y:#fbb94f;--y2:#ffd48a;
+--bg:light-dark(#ffffff,#0a2a16);--ink:light-dark(#0e3b1f,#f6eedd);--soft:light-dark(#3f5e49,#c9d6c6);
+--line:light-dark(#d7e2d4,#245a36);--panel:light-dark(#f3f7f1,#0f3720);--focus:light-dark(#0e3b1f,#fbb94f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--y);color:var(--g);padding:10px 16px;font-weight:700;z-index:9;border-radius:8px}
+.skip:focus{top:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* top bar */
+header{background:var(--g);color:var(--y);border-bottom:4px solid var(--y)}
+header .in{max-width:1400px;margin:auto;padding:14px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;text-decoration:none;color:var(--y)}
+.brand svg{flex:none}
+header p{margin:0;color:#f6eedd;font-size:15px}
+
+/* shell */
+.shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:290px minmax(0,1fr)}
+aside{background:var(--g);color:#f6eedd;padding:22px 18px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside label{display:block;font-weight:700;color:var(--y);margin-bottom:6px;font-size:15px}
+aside input{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:2px solid var(--y);border-radius:10px;background:#0a2e17;color:#fff}
+aside input::placeholder{color:#b9cbb9}
+aside input:focus-visible{outline-color:var(--y)}
+aside :focus-visible{outline-color:var(--y)}
+aside h2{font-size:14px;font-weight:600;color:#b9cbb9;margin:22px 0 6px;font-family:"Public Sans",sans-serif}
+aside ul{list-style:none;margin:0;padding:0}
+aside a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;text-decoration:none;font-family:Outfit,sans-serif;font-weight:600;font-size:18px;color:#f6eedd}
+aside a:hover{background:var(--g2)}
+aside a[aria-current=page]{background:var(--y);color:var(--g);font-weight:800}
+aside .intro-link{font-size:20px;font-weight:800;border:2px solid var(--y);margin-top:16px}
+#count{font-size:14px;color:#b9cbb9;margin:8px 2px 0}
+main{padding:0 0 60px;outline:none}
+
+/* hero band */
+.hero{background:var(--y);color:var(--g);padding:40px clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero .cat{font-weight:700;font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hero .sum{font-size:20px;line-height:1.45;margin:16px 0 0;max-width:34ch}
+.demo{background:var(--g);color:#f6eedd;border-radius:22px;padding:26px;box-shadow:10px 10px 0 #0e3b1f33}
+.demo h2{color:var(--y);font-size:20px;margin-bottom:14px}
+.demo form{display:grid;gap:10px}
+.demo label,.demo legend{font-weight:700;color:#fff}
+.demo .hint{font-size:15px;color:#c9d6c6;margin:-4px 0 2px}
+.demo input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=image]):not([type=file]),.demo select{font:inherit;font-size:17px;padding:10px 12px;min-height:48px;border-radius:10px;border:2px solid #f6eedd;background:#fff;color:var(--g);width:100%}
+.demo button,.demo input[type=button],.demo input[type=submit]{font:800 17px "Public Sans",sans-serif;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--y)}
+.demo input[type=button],.demo input[type=submit],.demo input[type=reset],.demo button{width:auto!important;background:var(--y)!important;color:var(--g)!important;border-color:var(--y)!important;font-weight:800!important;cursor:pointer;justify-self:start;padding-inline:20px!important}
+.demo input[type=reset]{background:transparent!important;color:var(--y)!important}
+.demo input[type=range]{width:100%;accent-color:var(--y);height:44px}
+.demo input[type=checkbox],.demo input[type=radio]{width:24px;height:24px;accent-color:var(--y);margin:0}
+.demo input[type=color]{width:72px;height:48px;border:2px solid #f6eedd;border-radius:10px;padding:2px;background:#fff}
+.demo input[type=file]{font:inherit;font-size:16px;color:#fff}
+.demo input[type=file]::file-selector-button{font:inherit;font-weight:700;background:var(--y);color:var(--g);border:0;border-radius:8px;padding:10px 16px;margin-right:12px;cursor:pointer}
+.demo input[type=image]{justify-self:start;border-radius:10px}
+.demo fieldset{border:2px solid #f6eedd55;border-radius:12px;padding:10px 14px 14px;margin:0;display:grid;gap:8px}
+.demo .opt{display:flex;gap:10px;align-items:center;min-height:44px}
+.demo .opt label{font-weight:400}
+.demo output{font-weight:700;color:var(--y)}
+.demo .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#0a2e17;color:var(--y);font-size:15px;min-height:48px}
+.status code{color:#fff}
+
+/* body sections */
+.body{padding:8px clamp(18px,4vw,48px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+.body section{padding:30px 0 4px;border-bottom:2px solid var(--line)}
+.body section.wide{grid-column:1/-1}
+.body h2{font-size:clamp(26px,3vw,34px);font-weight:800;margin-bottom:14px}
+.body h2 span{display:inline-block;width:.62em;height:.62em;background:var(--y);border-radius:3px 50% 3px 3px;margin-right:12px;vertical-align:.02em}
+.body ul{padding-left:1.2em;margin:0 0 20px}
+.body li{margin:0 0 10px;max-width:70ch}
+.body li::marker{color:light-dark(#c98510,#fbb94f);content:"■  ";font-size:.8em}
+.body p{max-width:70ch}
+.body code{background:var(--panel);padding:1px 6px;border-radius:5px}
+.codewrap{position:relative;margin:0 0 24px}
+pre{background:var(--g);color:#f6eedd;padding:20px 22px;border-radius:16px;margin:0;font-size:15px}
+pre code{background:none!important;padding:0!important;color:inherit}
+.copy{position:absolute;top:10px;right:10px;font:700 14px "Public Sans",sans-serif;background:var(--y);color:var(--g);border:0;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:focus-visible{outline-color:var(--y)}
+table{border-collapse:collapse;width:100%;margin:0 0 24px;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Outfit,sans-serif;font-size:17px}
+kbd{display:inline-block;font:700 14px/1 "Public Sans",sans-serif;background:var(--y);color:var(--g);padding:6px 8px;border-radius:6px;border-bottom:3px solid #c98510;margin:2px 2px 2px 0;white-space:nowrap}
+.say{background:var(--g);color:#f6eedd;border-radius:16px;padding:18px 20px;margin:0 0 18px;display:flex;gap:14px;align-items:flex-start}
+.say svg{flex:none;margin-top:3px}
+.say q{font-family:Outfit,sans-serif;font-size:21px;font-weight:600;color:var(--y);quotes:"“" "”"}
+.say small{display:block;color:#c9d6c6;font-size:14px;margin-top:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px clamp(18px,4vw,48px)}
+.pager a{display:flex;flex-direction:column;padding:14px 20px;border-radius:14px;background:var(--g);color:var(--y);text-decoration:none;font-family:Outfit,sans-serif;font-weight:800;font-size:22px;min-width:200px}
+.pager a small{font:600 14px "Public Sans",sans-serif;color:#f6eedd}
+.pager a.next{text-align:right;margin-left:auto}
+
+/* intro */
+.types-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:6px 0 26px}
+.types-grid div{background:var(--g);color:#f6eedd;border-radius:16px;padding:18px}
+.types-grid h3{color:var(--y);font-size:22px;margin-bottom:10px}
+.types-grid a{display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:8px;background:var(--g2);text-decoration:none;font-weight:600;font-size:15px}
+.types-grid a:hover{background:var(--y);color:var(--g)}
+.err-sum{border:3px solid var(--y);border-radius:12px;padding:12px 16px;margin-bottom:6px}
+.err-sum h3{color:var(--y);font-size:20px;margin-bottom:6px}
+.err-sum a{color:#fff}
+.err{color:var(--y);font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center}
+.demo [aria-invalid=true]{border-color:var(--y)!important;border-width:3px!important;outline:2px solid var(--y)}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .chips span{background:var(--g);color:var(--y);font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px}
+
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;height:auto;padding:16px}
+ aside h2{display:none}
+ #navlist{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px}
+ #navlist>li,#navlist ul{display:contents}
+ #navlist li li,#navlist a{flex:none}
+ aside a{font-size:16px;white-space:nowrap;background:var(--g2)}
+ aside .intro-link{margin-top:0}
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:28px}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="in">
+ <a class="brand" href="#forms" aria-label="Input field guide, home">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="9" width="36" height="22" rx="6" fill="none" stroke="#fbb94f" stroke-width="4"/><rect x="11" y="14" width="4" height="12" rx="1" fill="#fbb94f"/></svg>
+  Input field guide
+ </a>
+ <p>Every <code>&lt;input type&gt;</code>, written for people who use keyboards and screen readers.</p>
+</div></header>
+
+<div class="shell">
+ <aside>
+  <label for="filter">Filter input types</label>
+  <input type="search" id="filter" placeholder="e.g. date" autocomplete="off" aria-describedby="count">
+  <p id="count" aria-live="polite">22 types</p>
+  <nav aria-label="Input types">
+   <ul id="navlist"></ul>
+  </nav>
+ </aside>
+ <main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+{
+const TYPES=[
+{id:'text',cat:'Text entry',sum:'The default single-line field. If no type is given, or the browser does not know the type, you get text.',
+demo:`<label for="d-name">Full name</label>
+<p class="hint" id="d-name-hint">As it appears on your ID</p>
+<input type="text" id="d-name" name="name" autocomplete="name" aria-describedby="d-name-hint">`,
+use:['Free-form short answers: names, titles, cities, reference codes.','Numbers that are not quantities (postcodes, card numbers, account IDs): use <code>type="text"</code> with <code>inputmode="numeric"</code> so leading zeros survive and no spin buttons appear.','Size the box to the expected answer. A 5-character code in a full-width box tells people less than one sized with <code>width: 7ch</code>.','Add the right <code>autocomplete</code> token (<code>name</code>, <code>given-name</code>, <code>postal-code</code>, <code>organization</code>…). It is a WCAG 2.2 requirement (1.3.5) for personal data and saves everyone typing.'],
+a11y:['Every field needs a visible <code>&lt;label for&gt;</code>. Placeholder text is not a label: it disappears on typing, often fails contrast, and some screen readers skip it.','Put hints in a separate element and connect them with <code>aria-describedby</code> so they are read after the label.','Avoid <code>maxlength</code> that silently drops characters. Let people type, then tell them how many characters are over.','Turn <code>spellcheck</code> off for names and codes so red squiggles do not imply errors.'],
+keys:[['Tab / Shift+Tab','Move into and out of the field'],['Home / End','Jump to start or end of the text'],['Enter','Submits the form (implicit submission)']],
+sr:'“Full name, edit text, As it appears on your ID”',srNote:'Label first, then role, then the description from aria-describedby. If the field is empty, some readers also read the placeholder.',
+avoid:['Using placeholder as the only label.','Auto-advancing focus to the next field when a length is reached.','Restricting input with keystroke filters that block pasting.']},
+
+{id:'email',cat:'Text entry',sum:'A text field for email addresses, with an @-friendly keyboard on phones and built-in format checks.',
+demo:`<label for="d-email">Email address</label>
+<p class="hint" id="d-email-hint">We only use this to send your receipt</p>
+<input type="email" id="d-email" name="email" autocomplete="email" spellcheck="false" aria-describedby="d-email-hint">`,
+use:['Any field that collects an email. Phones show a keyboard with <code>@</code> and <code>.</code> keys.','Add <code>autocomplete="email"</code> so browsers and password managers can fill it.','Use <code>multiple</code> to accept a comma-separated list, and say so in the hint.','Browser validation only checks the shape (<code>a@b</code>). Confirm deliverability by sending a message, not with stricter regexes.'],
+a11y:['Explain why you need the address in a hint linked with <code>aria-describedby</code>.','Write your own error message. The browser default (“Please include an ‘@’”) is inconsistent across browsers and vanishes quickly.','Do not ask people to type the address twice; show it back to them on a review step instead.'],
+keys:[['Tab / Shift+Tab','Move in and out'],['Enter','Submits the form']],
+sr:'“Email address, edit text, We only use this to send your receipt”',srNote:'Most readers announce it as a normal text field. Some say “email” or “edit email”.',
+avoid:['Rejecting valid addresses with plus signs, subdomains or new top-level domains.','Trimming or lowercasing without telling the user.']},
+
+{id:'password',cat:'Text entry',sum:'Masks what is typed. Pairs with password managers through the autocomplete attribute.',
+demo:`<label for="d-pw">Password</label>
+<p class="hint" id="d-pw-hint">At least 12 characters</p>
+<div class="row"><input type="password" id="d-pw" name="pw" autocomplete="new-password" aria-describedby="d-pw-hint" style="flex:1 1 200px">
+<button type="button" id="d-pw-toggle" aria-pressed="false" aria-controls="d-pw">Show password</button></div>`,
+use:['<code>autocomplete="current-password"</code> on sign-in, <code>"new-password"</code> on sign-up and change forms. Managers depend on this.','Offer a show/hide button. It reduces errors for everyone and is essential for people with motor or cognitive disabilities.','State all requirements before people type, not only after a failure.','Always allow pasting. Blocking it fails WCAG 2.2 3.3.8 (accessible authentication) because it stops password managers.'],
+a11y:['The toggle is a real <code>&lt;button type="button"&gt;</code> with <code>aria-pressed</code>, or with text that changes between “Show” and “Hide”. Do not change both.','Keep the toggle after the input in the tab order.','Warn about Caps Lock with a polite live region, not a tooltip that only appears on hover.'],
+keys:[['Tab','Field, then the Show button'],['Space / Enter','Toggle visibility on the button']],
+sr:'“Password, secure edit text, At least 12 characters”',srNote:'Characters are not echoed. Readers say “star”, “bullet” or nothing at all, so a show button is the only way some users can check their typing.',
+avoid:['Low maxlength values that truncate long passphrases.','Rules shown only as an error after submit.','Disabling paste or autocomplete.']},
+
+{id:'search',cat:'Text entry',sum:'A text field with search semantics: a clear button in some browsers, a “search” key on phones and the searchbox role.',
+demo:`<search>
+<form role="search">
+<label for="d-q">Search recipes</label>
+<div class="row"><input type="search" id="d-q" name="q" enterkeyhint="search" style="flex:1 1 200px"><button type="submit">Search</button></div>
+</form>
+</search>`,
+use:['Wrap site search in the <code>&lt;search&gt;</code> element (or <code>role="search"</code> on the form) so it becomes a landmark people can jump to.','Use a submit button with the word “Search”, not just a magnifier icon.','For live filtering, announce the result count in a polite live region, and debounce it so it does not chatter on every keystroke.'],
+a11y:['A visible label is best. If the design forbids it, use a visually hidden label, never only a placeholder.','<kbd>Escape</kbd> clears the field in Chromium and Safari. Do not override it with your own shortcut.','Do not move focus to results automatically; let people keep typing.'],
+keys:[['Escape','Clears the field (most browsers)'],['Enter','Submits the search'],['Tab','To the submit button']],
+sr:'“Search recipes, search edit text”',srNote:'Exposed as role searchbox. Inside a search landmark, readers also offer it in their landmark list.',
+avoid:['Icon-only submit buttons without an accessible name.','Results that update so fast the live region repeats endlessly.']},
+
+{id:'tel',cat:'Text entry',sum:'Brings up a phone keypad. It performs no validation, because phone formats vary worldwide.',
+demo:`<label for="d-tel">Mobile number</label>
+<p class="hint" id="d-tel-hint">Include the country code for numbers outside the UK</p>
+<input type="tel" id="d-tel" name="tel" autocomplete="tel" aria-describedby="d-tel-hint">`,
+use:['Phone numbers only. For other digit strings use <code>text</code> with <code>inputmode="numeric"</code>.','Add <code>autocomplete="tel"</code> (or <code>tel-national</code>).','Accept spaces, dashes, brackets and <code>+</code>. Strip them on the server, not in the field.'],
+a11y:['Use one field, not three boxes for area code and number. Split fields confuse screen readers and break autofill.','Give an example format in the hint, not in the placeholder.'],
+keys:[['Tab / Shift+Tab','Move in and out'],['Enter','Submits the form']],
+sr:'“Mobile number, edit text, phone number”',srNote:'Usually read as a text field; VoiceOver may add “telephone”.',
+avoid:['Masks that insert characters while typing and move the caret.','Strict patterns that reject international numbers.']},
+
+{id:'url',cat:'Text entry',sum:'For web addresses. Phones show a keyboard with / and .com keys; validation requires a scheme like https://.',
+demo:`<label for="d-url">Your website</label>
+<p class="hint" id="d-url-hint">For example https://example.com</p>
+<input type="url" id="d-url" name="site" autocomplete="url" spellcheck="false" aria-describedby="d-url-hint">`,
+use:['Collecting full links. Add <code>autocomplete="url"</code>.','Built-in validation rejects <code>example.com</code> without <code>https://</code>. Most people do not type the scheme, so either explain it clearly, or use <code>type="text"</code> with <code>inputmode="url"</code> and add the scheme yourself.'],
+a11y:['Show an example in the hint so the expected format is never a surprise.','Custom error text should say what to add (“Start the address with https://”), not only that it is invalid.'],
+keys:[['Tab / Shift+Tab','Move in and out'],['Enter','Submits the form']],
+sr:'“Your website, edit text, For example https://example.com”',srNote:'Read as a text field.',
+avoid:['Rejecting addresses for missing a scheme without explaining why.']},
+
+{id:'number',cat:'Numbers and ranges',sum:'For quantities you might count up or down. It adds spin buttons and arrow-key stepping, which makes it wrong for most “numbers”.',
+demo:`<label for="d-qty">Tickets</label>
+<p class="hint" id="d-qty-hint">Up to 8 per order</p>
+<input type="number" id="d-qty" name="qty" min="1" max="8" step="1" value="2" aria-describedby="d-qty-hint" style="width:9ch">`,
+use:['Real quantities where incrementing makes sense: tickets, guests, servings.','Not for card numbers, postcodes, phone numbers, IDs or years: leading zeros vanish, large values turn into exponents and the scroll wheel can change the value by accident. Use <code>type="text" inputmode="numeric"</code>.','Set <code>min</code>, <code>max</code> and <code>step</code> so arrow keys and validation agree with your rules.'],
+a11y:['Spin buttons are tiny targets and are not keyboard-focusable on their own. Offer larger − / + buttons if stepping matters.','Put limits in visible hint text, not only in attributes.','Units belong in the label (“Weight in kg”), not floated inside the box.'],
+keys:[['↑ / ↓','Step by the step value'],['Page Up / Page Down','Bigger steps in some browsers'],['Enter','Submits the form']],
+sr:'“Tickets, spin button, 2, Up to 8 per order”',srNote:'Readers announce it as a spin button and read the current value. Some also read min and max.',
+avoid:['Using it for anything you would never increment.','Leaving the mouse wheel to silently change the value while scrolling.']},
+
+{id:'range',cat:'Numbers and ranges',sum:'A slider for picking an approximate value between a minimum and maximum, where the exact number matters less than the position.',
+demo:`<label for="d-vol">Volume</label>
+<div class="row"><input type="range" id="d-vol" name="vol" min="0" max="10" value="6" aria-valuetext="6 of 10" style="flex:1"><output for="d-vol" id="d-vol-out">6</output></div>`,
+use:['Imprecise settings: volume, brightness, rough budget.','Show the value next to the slider with an <code>&lt;output&gt;</code> element.','Where precision matters, pair the slider with a number field that stays in sync, or use the number field alone.'],
+a11y:['Needs a label like any input.','When the number is meaningless on its own, set <code>aria-valuetext</code> (“Medium”, “£40 to £60”), and update it on input.','Thumbs should be at least 24 × 24 px with a visible focus ring; style <code>::-webkit-slider-thumb</code> and <code>::-moz-range-thumb</code> together.','Dragging is not the only way: arrow keys must work, which they do natively.'],
+keys:[['← → or ↑ ↓','Change by one step'],['Page Up / Page Down','Change by a larger step'],['Home / End','Jump to minimum / maximum']],
+sr:'“Volume, slider, 6 of 10”',srNote:'Without aria-valuetext readers announce the raw number, sometimes as a percentage.',
+avoid:['Two-handle ranges built from two overlapping inputs without separate labels.','Hiding the current value.']},
+
+{id:'date',cat:'Date and time',sum:'A localised date field with a calendar picker. The value is always yyyy-mm-dd, whatever the display format.',
+demo:`<label for="d-date">Delivery date</label>
+<p class="hint" id="d-date-hint">Weekdays in the next 30 days</p>
+<input type="date" id="d-date" name="date" min="2026-12-17" max="2027-01-15" aria-describedby="d-date-hint">`,
+use:['Picking a date near today: bookings, deliveries, appointments.','For dates people know by heart (birthdays, passport expiry), three labelled text boxes for day, month and year are faster and more accessible than any calendar.','Set <code>min</code> and <code>max</code>, and repeat those limits in visible text.'],
+a11y:['The segments and the picker look and behave differently in every browser. Test with keyboard and a screen reader in each one you support.','Native pickers do not explain disabled days. If only weekdays are valid, say so in the hint and validate on submit.','Do not hide the native input to fake your own calendar unless you have the time to build a full accessible grid dialog.'],
+keys:[['Tab','Into the field, then between segments in some browsers'],['← →','Move between day, month and year'],['↑ / ↓','Change the focused segment'],['Type digits','Fill the focused segment']],
+sr:'“Delivery date, date, day, blank, Weekdays in the next 30 days”',srNote:'Readers announce each segment separately. The picker button may or may not be reachable from the keyboard, depending on the browser.',
+avoid:['Placeholder text showing a format that differs from the field.','Calendar-only input for dates far in the past.']},
+
+{id:'time',cat:'Date and time',sum:'A field for a time of day. Display follows the user’s locale (12 or 24 hour); the value is always 24-hour HH:mm.',
+demo:`<label for="d-time">Pick-up time</label>
+<p class="hint" id="d-time-hint">Between 9am and 5pm</p>
+<input type="time" id="d-time" name="time" min="09:00" max="17:00" step="900" aria-describedby="d-time-hint">`,
+use:['Times on a specific day: opening hours, alarms, pick-up slots.','<code>step</code> is in seconds. <code>step="900"</code> suggests 15-minute steps (browsers apply it unevenly), and anything under 60 adds a seconds segment.','Store the time zone separately; this value has none.'],
+a11y:['Hours, minutes and AM/PM are separate segments; the hint should explain the allowed window in words.','If there are only a few valid slots, radio buttons or a select are much easier than a time field.'],
+keys:[['← →','Move between hour, minute and AM/PM'],['↑ / ↓','Change the focused segment'],['Type digits','Fill the segment']],
+sr:'“Pick-up time, time, hours, blank”',srNote:'Each segment is announced as it receives focus.',
+avoid:['Using it for durations (“2 hours 30 minutes”). Use two number fields instead.']},
+
+{id:'datetime-local',cat:'Date and time',sum:'Date and time together, with no time zone. The value looks like 2026-12-24T18:30.',
+demo:`<label for="d-dt">Event starts</label>
+<p class="hint" id="d-dt-hint">Local time at the venue</p>
+<input type="datetime-local" id="d-dt" name="start" aria-describedby="d-dt-hint">`,
+use:['A single moment chosen by the user, such as scheduling a post.','Always say in the hint which time zone is meant, and save the zone alongside the value.','Consider separate date and time fields when people often change only one of them.'],
+a11y:['This control has many segments (day, month, year, hour, minute, period). Keyboard users tab or arrow through all of them, so keep surrounding forms short.','Error messages should say which part is wrong.'],
+keys:[['← →','Move between segments'],['↑ / ↓','Change a segment'],['Tab','Move on (some browsers tab through segments)']],
+sr:'“Event starts, date and time, day, blank, Local time at the venue”',srNote:'Some combinations of browser and reader announce only “edit text”, so the hint matters.',
+avoid:['Assuming the value has a zone. It does not.']},
+
+{id:'month',cat:'Date and time',sum:'Picks a month and year; the value is yyyy-mm. Firefox and desktop Safari show a plain text box instead.',
+demo:`<label for="d-month">Card expiry (month and year)</label>
+<p class="hint" id="d-month-hint">For example 2028-04</p>
+<input type="month" id="d-month" name="exp" aria-describedby="d-month-hint" pattern="[0-9]{4}-[0-9]{2}">`,
+use:['Monthly periods: billing months, report ranges.','Because many browsers fall back to text, add a format hint and a <code>pattern</code> so both versions work.','For card expiry, two short text boxes (MM and YY) match the card and autofill better: <code>cc-exp-month</code> and <code>cc-exp-year</code>.'],
+a11y:['Test the text fallback: it must still have a clear format hint and a helpful error.','Name the format in words in error messages.'],
+keys:[['← →','Move between month and year'],['↑ / ↓','Change the focused part']],
+sr:'“Card expiry, month and year, month, blank”',srNote:'In fallback browsers it is announced as plain edit text.',
+avoid:['Relying on the picker existing.']},
+
+{id:'week',cat:'Date and time',sum:'Picks an ISO week number; the value is like 2026-W51. Support is patchy and few people know week numbers.',
+demo:`<label for="d-week">Week of your shift</label>
+<p class="hint" id="d-week-hint">Week numbers follow ISO 8601, starting on Monday</p>
+<input type="week" id="d-week" name="week" aria-describedby="d-week-hint">`,
+use:['Only for audiences who already think in week numbers, such as rota planning in some countries.','For everyone else, ask for a date and derive the week.'],
+a11y:['Explain what a week number is, or show the dates it covers next to the field after a choice.','Firefox and Safari show a text box, so the hint must explain the 2026-W51 format.'],
+keys:[['← →','Move between week and year'],['↑ / ↓','Change the focused part']],
+sr:'“Week of your shift, week, week, blank”',srNote:'Fallback browsers announce edit text.',
+avoid:['Using it as a general date picker.']},
+
+{id:'checkbox',cat:'Choices',sum:'A box that is on or off. Use it for independent options or a single yes/no consent.',
+demo:`<fieldset>
+<legend>Toppings</legend>
+<div class="opt"><input type="checkbox" id="d-c1" name="top" value="olives"><label for="d-c1">Olives</label></div>
+<div class="opt"><input type="checkbox" id="d-c2" name="top" value="basil" checked><label for="d-c2">Basil</label></div>
+<div class="opt"><input type="checkbox" id="d-c3" name="top" value="chilli"><label for="d-c3">Chilli</label></div>
+</fieldset>`,
+use:['Choosing any number of options, including none.','A single checkbox for statements people agree to (“I accept the terms”).','Group related boxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> that asks the question.'],
+a11y:['The label must be clickable: wrap or link it with <code>for</code> so the target is larger than the box.','Style with <code>accent-color</code> or a custom box drawn next to the real input; never <code>display:none</code> the input itself.','For “select all”, set <code>indeterminate = true</code> in script when some children are checked; readers announce it as “mixed”.'],
+keys:[['Space','Toggle the focused checkbox'],['Tab','Move to the next checkbox (each one is a tab stop)']],
+sr:'“Toppings, group. Olives, checkbox, not checked”',srNote:'The legend is read when focus enters the group, then label, role and state.',
+avoid:['Using a checkbox where only one answer is allowed.','Changing page content immediately on check without warning (WCAG 3.2.2).','Pre-ticking marketing consent.']},
+
+{id:'radio',cat:'Choices',sum:'Choose exactly one option from a group. Radios with the same name form one group with one tab stop.',
+demo:`<fieldset>
+<legend>Delivery speed</legend>
+<div class="opt"><input type="radio" id="d-r1" name="speed" value="standard" checked><label for="d-r1">Standard, 3 to 5 days</label></div>
+<div class="opt"><input type="radio" id="d-r2" name="speed" value="express"><label for="d-r2">Express, next day</label></div>
+<div class="opt"><input type="radio" id="d-r3" name="speed" value="collect"><label for="d-r3">Collect in store</label></div>
+</fieldset>`,
+use:['Up to about 6 mutually exclusive options that people should compare side by side.','More options: consider a <code>&lt;select&gt;</code> or a searchable list.','Always wrap in <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>, and give every radio the same <code>name</code>.'],
+a11y:['Once chosen, a radio cannot be unchosen. Include a “None” or “Not sure” option when that is a valid answer.','Arrow keys both move and select, which can trigger change events. Do not submit or navigate on change.','Make the whole row clickable through the label.'],
+keys:[['Tab','Enters the group at the checked radio (or the first)'],['↑ ↓ or ← →','Move and select the next or previous option'],['Space','Select the focused radio if none is selected']],
+sr:'“Delivery speed, group. Standard, 3 to 5 days, radio button, checked, 1 of 3”',srNote:'The position in the group is only announced when all radios share one name.',
+avoid:['A single radio on its own.','Radios used as navigation tabs.']},
+
+{id:'color',cat:'Choices',sum:'Opens the system colour picker and returns a lowercase hex value such as #fbb94f.',
+demo:`<label for="d-col">Highlight colour</label>
+<div class="row"><input type="color" id="d-col" name="col" value="#fbb94f"><output for="d-col" id="d-col-out">#fbb94f</output></div>`,
+use:['Letting people choose a colour for their own content: themes, labels, drawing tools.','Show the chosen value as text next to the swatch, and offer named presets for common choices.'],
+a11y:['The swatch alone tells colour-blind and screen reader users nothing. Echo the value, or a name, in text.','Screen reader support for the native picker is uneven; a text field that accepts hex values is a valuable alternative.','Check contrast of the chosen colour wherever it ends up being used.'],
+keys:[['Enter / Space','Open the picker'],['Escape','Close the picker']],
+sr:'“Highlight colour, colour well, #fbb94f”',srNote:'Some readers announce only “button”, which is why the visible text value matters.',
+avoid:['Making colour the only way to tell items apart.']},
+
+{id:'file',cat:'Files',sum:'Lets people choose files from their device. Use accept to suggest types and multiple for more than one.',
+demo:`<label for="d-file">Upload your CV</label>
+<p class="hint" id="d-file-hint">PDF or Word document, up to 5 MB</p>
+<input type="file" id="d-file" name="cv" accept=".pdf,.doc,.docx" aria-describedby="d-file-hint">`,
+use:['Uploads of any kind. <code>accept</code> filters the dialog but is not security; check on the server.','<code>capture="environment"</code> asks phones to open the camera directly.','Put type and size limits in visible hint text.'],
+a11y:['Style <code>::file-selector-button</code>, or visually hide the input (not <code>display:none</code>) and style its label. The input must stay focusable.','A drag-and-drop zone is an extra, never the only way: keep the real input.','After choosing, list the file names and give each a remove button. Announce upload progress and completion in a live region.'],
+keys:[['Enter / Space','Open the file dialog'],['Tab','Leave the field']],
+sr:'“Upload your CV, button, no file chosen, PDF or Word document, up to 5 MB”',srNote:'Readers usually treat it as a button and read the current file name.',
+avoid:['Hidden inputs that only respond to mouse drag.','Rejecting a file without saying which rule it broke.']},
+
+{id:'submit',cat:'Buttons',sum:'Submits its form. A <button type="submit"> does the same and can hold icons and richer text.',
+demo:`<label for="d-sub-n">Newsletter email</label>
+<input type="email" id="d-sub-n" name="email" autocomplete="email">
+<input type="submit" value="Subscribe">`,
+use:['The main action of a form. Label it with the outcome (“Subscribe”, “Pay £40”), not “Submit”.','Prefer <code>&lt;button type="submit"&gt;</code> in new code; it is easier to style and can contain markup.','Keep it enabled. Validate on submit and explain what is missing, instead of disabling the button until everything is valid.'],
+a11y:['On a failed submit, show an error summary at the top, move focus to it, and link each error to its field.','Prevent double submission by ignoring repeat clicks while saving, and say so (“Saving…”) in a live region.','Implicit submission: Enter in a text field submits the form only if there is a submit button, or the form has a single field.'],
+keys:[['Enter / Space','Activate'],['Enter in a text field','Submits the form']],
+sr:'“Subscribe, button”',srNote:'The value attribute is the accessible name.',
+avoid:['Disabled buttons that give no reason.','Several submit buttons with the same text.']},
+
+{id:'button',cat:'Buttons',sum:'A push button with no default behaviour. Its text comes from the value attribute; it does nothing until script listens for clicks.',
+demo:`<input type="button" id="d-btn" value="Add another address">`,
+use:['Legacy code. In new code use <code>&lt;button type="button"&gt;</code>, which accepts icons and formatted text.','Actions inside a form that must not submit it: “Add row”, “Show password”.'],
+a11y:['The <code>value</code> is the accessible name. Do not leave it empty.','When the action reveals content, consider <code>aria-expanded</code>. When it toggles a state, <code>aria-pressed</code>.','Visible focus ring and a target at least 24 × 24 px (44 recommended).'],
+keys:[['Enter','Activate'],['Space','Activate (on key release)']],
+sr:'“Add another address, button”',srNote:'Readers announce the value and the button role.',
+avoid:['Clickable <code>&lt;div&gt;</code>s instead of buttons.','Buttons that navigate to another page; that is a link.']},
+
+{id:'reset',cat:'Buttons',sum:'Returns every field in the form to its initial value. It is almost never what users want.',
+demo:`<label for="d-rs">Note</label>
+<input type="text" id="d-rs" name="note" value="Type something, then reset">
+<input type="reset" value="Clear form">`,
+use:['Rarely. Accidental resets destroy work, especially next to a submit button.','If clearing is truly useful (a filter panel), make it visually secondary, place it away from the main action, and confirm or offer undo.'],
+a11y:['After resetting, announce it in a live region (“Form cleared”) and move focus to the first field.','Label with what it does, such as “Clear filters”.'],
+keys:[['Enter / Space','Reset the form']],
+sr:'“Clear form, button”',srNote:'Nothing is announced after the reset unless you add a live region.',
+avoid:['Placing reset right beside submit.','Using it on long forms.']},
+
+{id:'image',cat:'Buttons',sum:'A submit button drawn as an image. It also sends the x and y coordinates of the click.',
+demo:`<label for="d-img-q">Search the shop</label>
+<div class="row"><input type="text" id="d-img-q" name="q" style="flex:1 1 180px">
+<input type="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' rx='10' fill='%23fbb94f'/%3E%3Ccircle cx='21' cy='21' r='9' fill='none' stroke='%230e3b1f' stroke-width='4'/%3E%3Cpath d='M28 28l9 9' stroke='%230e3b1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" alt="Search" width="48" height="48"></div>`,
+use:['Old graphical buttons. Today, a <code>&lt;button type="submit"&gt;</code> with an inline SVG and visible or hidden text is better.','If used, <code>alt</code> is required and must describe the action (“Search”), not the picture (“magnifying glass”).'],
+a11y:['Missing alt text leaves screen reader users with “button” or the file name.','The image must have enough contrast against its background (WCAG 1.4.11, 3:1).','Coordinates are sent as <code>name.x</code> and <code>name.y</code>; never make them matter for keyboard users, who always send 0,0.'],
+keys:[['Enter / Space','Submit the form']],
+sr:'“Search, button”',srNote:'The alt text becomes the button’s name.',
+avoid:['Empty or decorative alt text on an image button.']},
+
+{id:'hidden',cat:'Hidden',sum:'Sends a value with the form that users cannot see or change. It is not rendered and not in the accessibility tree.',
+demo:`<input type="hidden" name="order_id" value="A-1042">
+<p>There is a hidden field in this form. Press the button to see what it sends.</p>
+<button type="submit">Send form</button>`,
+use:['Passing data along with a submission: record IDs, the current step of a wizard, CSRF tokens.','Anyone can read and change hidden values in developer tools. Never trust them for prices or permissions.'],
+a11y:['Needs no label: it is invisible to everyone, including screen readers.','Do not use it to hold information the user needs. If it matters to them, show it as text.'],
+keys:[['None','Cannot receive focus']],
+sr:'Nothing',srNote:'Hidden inputs are not exposed to assistive technology at all.',
+avoid:['Storing secrets or anything you would not want the user to see.','Hiding visible fields with type="hidden" to “disable” them.']}
+];
+
+const CATS=['Text entry','Numbers and ranges','Date and time','Choices','Files','Buttons','Hidden'];
+const idx=Object.fromEntries(TYPES.map((t,i)=>[t.id,i]));
+const ORDER=CATS.flatMap(c=>TYPES.filter(t=>t.cat===c));
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const main=$('#main'),nav=$('#navlist'),filter=$('#filter'),count=$('#count');
+const speak=`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fbb94f"/><path d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" stroke="#fbb94f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+
+function drawNav(q=''){
+ q=q.trim().toLowerCase();
+ let html=`<li><a class="intro-link" href="#forms">Start with forms</a></li>`,n=0;
+ for(const c of CATS){
+  const list=ORDER.filter(t=>t.cat===c&&(!q||t.id.includes(q)||c.toLowerCase().includes(q)));
+  if(!list.length)continue;n+=list.length;
+  html+=`<li><h2>${c}</h2><ul>${list.map(t=>`<li><a href="#${t.id}">${t.id}</a></li>`).join('')}</ul></li>`;
+ }
+ nav.innerHTML=html;
+ count.textContent=q?`${n} of 22 types match`:'22 types';
+ mark();
+}
+function mark(){
+ const h=location.hash.slice(1)||'forms';
+ nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-16;
+}
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const code=s=>`<div class="codewrap"><button class="copy" type="button">Copy<span class="vh"> code</span></button><pre><code>${esc(s)}</code></pre></div>`;
+
+function typePage(t){
+ const i=ORDER.indexOf(t),prev=ORDER[i-1],next=ORDER[i+1];
+ const btnType=['submit','button','reset','image','hidden'].includes(t.id);
+ return `<div class="hero">
+  <div><p class="cat">${t.cat} · input ${i+1} of 22</p>
+  <h1 id="title" tabindex="-1">type="${t.id}"</h1>
+  <p class="sum">${esc(t.sum)}</p></div>
+  <div class="demo" role="region" aria-labelledby="demo-h">
+   <h2 id="demo-h">Try it</h2>
+   <form id="demo" novalidate>${t.demo}</form>
+   <p class="status" id="status" role="status">${btnType?'Activate the button to see what happens.':'Interact with the field to see its value.'}</p>
+  </div>
+ </div>
+ <div class="body">
+  <section><h2><span></span>When to use it</h2>${list(t.use)}</section>
+  <section><h2><span></span>Accessibility</h2>${list(t.a11y)}</section>
+  <section><h2><span></span>Keyboard</h2>
+   <table class="stack"><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+   <tbody>${t.keys.map(([k,v])=>`<tr><td>${k.split(' / ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</td><td>${v}</td></tr>`).join('')}</tbody></table></section>
+  <section><h2><span></span>Screen readers</h2>
+   <div class="say">${speak}<div><span class="vh">Typical announcement: </span><q>${esc(t.sr.replace(/[“”]/g,''))}</q><small>Typical wording. Exact phrasing differs between NVDA, JAWS, VoiceOver and TalkBack.</small></div></div>
+   <p>${t.srNote}</p></section>
+  <section class="wide"><h2><span></span>Markup</h2>${code(t.demo)}</section>
+  <section class="wide"><h2><span></span>Avoid</h2>${list(t.avoid)}</section>
+ </div>
+ <nav class="pager" aria-label="Previous and next input type">
+  ${prev?`<a href="#${prev.id}"><small>Previous</small>${prev.id}</a>`:`<a href="#forms"><small>Previous</small>Forms</a>`}
+  ${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.id}</a>`:''}
+ </nav>`;
+}
+
+const SAMPLE=`<form id="demo" novalidate>
+  <div id="err-box"></div>
+  <label for="f-name">Full name</label>
+  <input type="text" id="f-name" name="name" autocomplete="name" required>
+  <label for="f-email">Email address</label>
+  <p class="hint" id="f-email-hint">For your booking confirmation</p>
+  <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-hint">
+  <button type="submit">Book a place</button>
+</form>`;
+
+function introPage(){
+ return `<div class="hero">
+  <div><p class="cat">Introduction</p>
+  <h1 id="title" tabindex="-1">Every input lives in a form</h1>
+  <p class="sum">Inputs only make sense inside a well-built form: labelled, grouped, forgiving and usable without a mouse. Get the form right and every type that follows is easier.</p>
+  <div class="chips"><span>22 types</span><span>WCAG 2.2 AA</span><span>Keyboard first</span></div></div>
+  <div class="demo" role="region" aria-labelledby="demo-h">
+   <h2 id="demo-h">An accessible form, working</h2>
+   ${SAMPLE}
+   <p class="status" id="status" role="status">Press “Book a place” with empty fields to see error handling.</p>
+  </div>
+ </div>
+ <div class="body">
+  <section class="wide"><h2><span></span>The input family at a glance</h2>
+   <div class="types-grid">${CATS.map(c=>`<div><h3>${c}</h3>${ORDER.filter(t=>t.cat===c).map(t=>`<a href="#${t.id}">${t.id}</a>`).join('')}</div>`).join('')}</div></section>
+  <section><h2><span></span>The form element</h2>${list([
+   '<code>&lt;form&gt;</code> gives you Enter-to-submit, validation, reset, and the <code>submit</code> event for free. Use it even when you send data with script.',
+   'A form with an accessible name (<code>aria-labelledby</code> pointing to its heading) becomes a landmark screen reader users can jump to.',
+   'Use <code>novalidate</code> when you show your own error messages, so the browser’s bubbles do not compete with yours. Keep <code>required</code> and type checks: they still drive <code>checkValidity()</code>.',
+   'Ask only what you need. Every field removed is one fewer chance to fail.'])}</section>
+  <section><h2><span></span>Labels and hints</h2>${list([
+   'Every input gets a visible <code>&lt;label for="id"&gt;</code>. Clicking it focuses the field, and screen readers read it as the name.',
+   'Hints go in their own element, linked with <code>aria-describedby</code>. They are read after the label.',
+   'Placeholders are not labels: they vanish on typing, often fail contrast, and are skipped by some readers.',
+   'The visible label text must appear in the accessible name, so voice-control users can say “click Email address” (WCAG 2.5.3).'])}</section>
+  <section><h2><span></span>Grouping</h2>${list([
+   'Wrap related controls (radios, checkboxes, the parts of an address) in <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.',
+   'The legend is announced when focus enters the group, giving each option its question.',
+   'Keep legends short: some readers repeat them for every field in the group.'])}</section>
+  <section><h2><span></span>Errors that help</h2>${list([
+   'Validate on submit, or when leaving a field, never on every keystroke.',
+   'On failure, show an error summary at the top, move focus to it, and link each message to its field.',
+   'Next to each field, show the message in text, set <code>aria-invalid="true"</code>, and add the message’s id to <code>aria-describedby</code>.',
+   'Say how to fix it: “Enter an email address like name@example.com”, not “Invalid input”.',
+   'Never rely on colour alone. Add an icon, text or a thicker border.'])}</section>
+  <section><h2><span></span>Keyboard navigation</h2>
+   <table class="stack"><thead><tr><th scope="col">Key</th><th scope="col">In a form</th></tr></thead><tbody>
+   <tr><td><kbd>Tab</kbd> <kbd>Shift+Tab</kbd></td><td>Move between fields in source order. Keep DOM order equal to visual order; avoid positive <code>tabindex</code>.</td></tr>
+   <tr><td><kbd>Enter</kbd></td><td>Submits from a text field; activates buttons.</td></tr>
+   <tr><td><kbd>Space</kbd></td><td>Toggles checkboxes, activates buttons.</td></tr>
+   <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Move within radio groups, sliders, and date or number segments.</td></tr>
+   <tr><td><kbd>Escape</kbd></td><td>Closes pickers and popups without losing the value.</td></tr></tbody></table>
+   ${list(['Focus must always be visible: at least a 2px outline with 3:1 contrast against the background (WCAG 2.4.7 and 2.4.13).','Focus must never be hidden behind sticky headers or cookie banners (2.4.11).','No keyboard traps: every widget you can Tab into, you can Tab out of.'])}</section>
+  <section><h2><span></span>Screen reader essentials</h2>${list([
+   'Each field announces name, role, state and description. Native inputs give you role and state; you supply name (label) and description (hint).',
+   'Readers have a browse mode and a forms mode. Text around fields that is not connected to them may never be heard in forms mode, so link instructions with <code>aria-describedby</code>.',
+   'Use <code>role="status"</code> (polite) for “Saved” or result counts, and move focus to error summaries instead of using assertive alerts for everything.',
+   'Use <code>required</code> rather than an asterisk alone. If you use an asterisk, explain it once at the top.',
+   'Test with at least one pairing: NVDA + Firefox or Chrome, JAWS + Chrome, VoiceOver + Safari, TalkBack + Chrome.'])}</section>
+  <section><h2><span></span>Touch, zoom and motor access</h2>${list([
+   'Targets at least 24 × 24 CSS px (WCAG 2.5.8); 44 × 44 is the comfortable size.',
+   'Inputs with a font size of 16px or more stop iOS from zooming on focus.',
+   'Use <code>inputmode</code>, <code>enterkeyhint</code> and <code>autocomplete</code> so phones offer the right keyboard and autofill.',
+   'Forms must work at 400% zoom and in a 320px-wide window without horizontal scrolling (1.4.10).'])}</section>
+  <section class="wide"><h2><span></span>Markup of the form above</h2>${code(SAMPLE)}</section>
+ </div>
+ <nav class="pager" aria-label="Next input type"><a class="next" href="#${ORDER[0].id}"><small>Next</small>${ORDER[0].id}</a></nav>`;
+}
+
+function wireDemo(id){
+ const f=$('#demo'),st=$('#status');if(!f)return;
+ const show=html=>{st.innerHTML=html};
+ const val=()=>{const d=new FormData(f),p=[];for(const [k,v] of d)p.push(`<code>${esc(k)}</code> = <code>${esc(typeof v==='string'?(v?`"${v}"`:'""'):v.name||'no file')}</code>`);return p.join(', ')||'nothing'};
+ if(id==='forms'){
+  f.addEventListener('submit',e=>{e.preventDefault();
+   const fields=[['f-name','Enter your full name'],['f-email','Enter an email address like name@example.com']];
+   const bad=[];
+   for(const [fid,msg] of fields){
+    const el=$('#'+fid),old=document.getElementById(fid+'-err');old&&old.remove();
+    const base=fid==='f-email'?'f-email-hint':'';
+    if(!el.checkValidity()){bad.push([fid,msg]);el.setAttribute('aria-invalid','true');
+     const p=document.createElement('p');p.className='err';p.id=fid+'-err';p.textContent='Error: '+msg;el.before(p);
+     el.setAttribute('aria-describedby',(fid+'-err '+base).trim());}
+    else{el.removeAttribute('aria-invalid');base?el.setAttribute('aria-describedby',base):el.removeAttribute('aria-describedby')}
+   }
+   const box=$('#err-box');
+   if(bad.length){box.innerHTML=`<div class="err-sum" tabindex="-1" id="err-sum" aria-labelledby="err-h"><h3 id="err-h">There ${bad.length>1?'are 2 problems':'is a problem'}</h3><ul>${bad.map(([fid,m])=>`<li><a href="#${fid}" data-f="${fid}">${m}</a></li>`).join('')}</ul></div>`;
+    $('#err-sum').focus();show('Errors listed above. Focus moved to the summary.');}
+   else{box.innerHTML='';f.reset();show(`Booked. The form was reset and a confirmation was announced.`)}
+  });
+  f.addEventListener('click',e=>{const a=e.target.closest('a[data-f]');if(a){e.preventDefault();$('#'+a.dataset.f).focus()}});
+  return;
+ }
+ f.addEventListener('submit',e=>{e.preventDefault();
+  const s=e.submitter;
+  if(id==='image')show(`Submitted by the image button. Sent: ${val()}, plus <code>x</code> and <code>y</code> coordinates.`);
+  else show(`Form submitted. Sent: ${val()}`)});
+ f.addEventListener('reset',()=>setTimeout(()=>{show('Form cleared. Focus returned to the first field.');f.querySelector('input:not([type=hidden])')?.focus()}));
+ f.addEventListener('change',()=>show(`Value: ${val()}`));
+ f.addEventListener('input',e=>{
+  if(id==='range'){const v=e.target.value;$('#d-vol-out').textContent=v;e.target.setAttribute('aria-valuetext',v+' of 10')}
+  if(id==='color')$('#d-col-out').textContent=e.target.value;
+ });
+ if(id==='button')$('#d-btn').addEventListener('click',()=>show('Button activated. It does nothing on its own: script decides.'));
+ if(id==='password'){const b=$('#d-pw-toggle'),p=$('#d-pw');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);p.type=on?'text':'password';show(on?'Password is visible.':'Password is hidden.')})}
+}
+
+function route(first){
+ const h=location.hash.slice(1);
+ const t=TYPES[idx[h]];
+ main.innerHTML=t?typePage(t):introPage();
+ document.title=(t?`type="${t.id}"`:'Forms')+' · HTML input field guide';
+ wireDemo(t?t.id:'forms');
+ mark();
+ if(!first){window.scrollTo(0,0);$('#title').focus({preventScroll:true})}
+}
+
+main.addEventListener('click',async e=>{
+ const b=e.target.closest('.copy');if(!b)return;
+ try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.firstChild.textContent='Copied'}
+ catch{b.firstChild.textContent='Copy failed'}
+ setTimeout(()=>b.firstChild.textContent='Copy',1800);
+});
+$('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()});
+filter.addEventListener('input',()=>drawNav(filter.value));
+addEventListener('hashchange',()=>route(false));
+drawNav();route(true);
+}
+</script>
+</body>
+</html>
